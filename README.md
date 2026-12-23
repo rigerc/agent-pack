@@ -37,6 +37,16 @@ To change one spec for a single project, add a spec with the same name under tha
 ln -s ~/.t3/projects/agent-pack/bin/new-t3-project ~/.local/bin/new-t3-project
 ```
 
+## Bootstrap an existing project
+
+`bin/bootstrap-project [dir]` applies the template to an existing project (skips when `agnostic-ai.yaml` already exists; `--force` to reapply). It preserves an existing `README.md` and `assets/icon.svg`, then runs `agnostic-ai packs update && agnostic-ai sync && agnostic-ai install-hook`.
+
+Use it as a T3 **global default Project Action** (Settings → Projects → All environments → Actions) with `runOnWorktreeCreate` to auto-bootstrap worktrees/projects that inherit defaults:
+
+```bash
+~/.t3/projects/agent-pack/bin/bootstrap-project
+```
+
 ## Change the pack
 
 Edit the specs here, check them, and push to `main`:
